@@ -39,25 +39,46 @@
 
     <!-- Navigation -->
     <header id="mainHeader">
-        <nav class="nav-inner">
-            <a href="#" class="logo" aria-label="Yashwanth Portfolio Home">
-                <span class="logo-mark"><i class="fas fa-star-of-life logo-star-icon"></i></span>
+        <nav class="nav-inner" aria-label="Primary navigation">
+            <a href="#hero" class="logo" aria-label="Yashwanth Portfolio Home">
+                <span class="logo-mark"><i class="fas fa-star-of-life logo-star-icon" aria-hidden="true"></i></span>
                 <span class="logo-site-name">yash's-portfolio-website</span>
             </a>
+
             <div class="nav-links" id="navLinks">
-                <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+                <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+                <a href="#hero" class="nav-link active" data-section="hero" aria-current="page">Home</a>
                 <a href="#about" class="nav-link" data-section="about">About</a>
                 <a href="#experience" class="nav-link" data-section="experience">Experience</a>
                 <a href="#education" class="nav-link" data-section="education">Education</a>
                 <a href="#projects" class="nav-link" data-section="projects">Projects</a>
                 <a href="#skills" class="nav-link" data-section="skills">Skills</a>
                 <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+
+                <div class="nav-mobile-footer">
+                    <a href="https://drive.google.com/file/d/1AbPd91Tna0dowCdzOf7w3P5T9VBtNjTb/view?usp=sharing" class="nav-resume-btn nav-resume-btn--mobile" target="_blank" rel="noopener">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                        <span>View Resume</span>
+                    </a>
+                    <div class="nav-mobile-socials">
+                        <a href="https://github.com/yashhackz360" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/yashwanth-kasarabada-ba4265258/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:yashwanthsaikasarabada@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
-            </button>
+
+            <div class="nav-actions">
+                <a href="https://drive.google.com/file/d/1AbPd91Tna0dowCdzOf7w3P5T9VBtNjTb/view?usp=sharing" class="nav-resume-btn" target="_blank" rel="noopener">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    <span>Resume</span>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -96,19 +117,26 @@
                     Transforming raw data into meaningful insights through innovative analytics and cutting-edge technology.
                 </p>
 
+                <div class="availability-badge availability-badge--hero" data-available="true">
+                    <span class="avail-dot" aria-hidden="true"></span>
+                    <span class="avail-text">Open to Full-Time &amp; Freelance &middot; AI, ML &amp; Data</span>
+                </div>
+
                 <div class="hero-cta">
-                    <a href="https://drive.google.com/file/d/16BvVeM8f2GW-m-MnTaXsaRI2gzBu1Vf2/view?usp=sharing" class="btn btn-primary" target="_blank" rel="noopener">
+                    <a href="https://drive.google.com/file/d/1AbPd91Tna0dowCdzOf7w3P5T9VBtNjTb/view?usp=sharing" class="btn btn-primary" target="_blank" rel="noopener">
                         <span class="btn-inner"><i class="fas fa-file-pdf"></i><span>View Resume</span></span>
                     </a>
                     <a href="#contact" class="btn btn-outline">
                         <span class="btn-inner"><i class="fas fa-paper-plane"></i><span>Contact Me</span></span>
                     </a>
                     <div class="hero-social-icons">
-                        <a href="https://github.com/yashhackz360" target="_blank" rel="noopener" class="hero-social-btn" aria-label="GitHub">
-                            <i class="fab fa-github"></i>
+                        <a href="https://github.com/yashhackz360" target="_blank" rel="noopener" class="hero-social-btn" aria-label="Visit GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span class="hero-social-label">Visit GitHub</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/yashwanth-kasarabada-ba4265258/" target="_blank" rel="noopener" class="hero-social-btn hero-social-btn--linkedin" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
+                        <a href="https://www.linkedin.com/in/yashwanth-kasarabada-ba4265258/" target="_blank" rel="noopener" class="hero-social-btn hero-social-btn--linkedin" aria-label="Visit LinkedIn">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            <span class="hero-social-label">Visit LinkedIn</span>
                         </a>
                     </div>
                 </div>
@@ -681,7 +709,7 @@
         <div class="container">
             <div class="section-header section-header--center">
                 <h2>Contact</h2>
-                <p class="section-sub">Open to opportunities, collaborations, and friendly conversations</p>
+                <p class="section-sub">Open to full-time &amp; freelance opportunities across AI, ML &amp; Data domains</p>
             </div>
 
             <div class="contact-grid">
@@ -689,8 +717,8 @@
                 <div class="contact-info">
                     <!-- Availability badge -->
                     <div class="availability-badge" data-available="true">
-                        <span class="avail-dot"></span>
-                        <span class="avail-text">Open to opportunities</span>
+                        <span class="avail-dot" aria-hidden="true"></span>
+                        <span class="avail-text">Open to Full-Time &amp; Freelance &middot; AI, ML &amp; Data</span>
                     </div>
 
                     <h3>Get in Touch</h3>
@@ -705,7 +733,7 @@
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-file-pdf contact-icon"></i>
-                        <a href="https://drive.google.com/file/d/16BvVeM8f2GW-m-MnTaXsaRI2gzBu1Vf2/view?usp=sharing" target="_blank" rel="noopener" class="resume-dl-link">
+                        <a href="https://drive.google.com/file/d/1AbPd91Tna0dowCdzOf7w3P5T9VBtNjTb/view?usp=sharing" target="_blank" rel="noopener" class="resume-dl-link">
                             Download Resume <i class="fas fa-arrow-down"></i>
                         </a>
                     </div>

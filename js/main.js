@@ -27,13 +27,72 @@ function updateHeader() {
     scrollIndicator?.classList.toggle('hidden', window.scrollY > 120);
 }
 
-// ── Active nav link ──────────────────────────────────────────
-const sections  = document.querySelectorAll('section[id]');
-const navLinks  = document.querySelectorAll('.nav-link');
+// ── Active nav link & sliding pill indicator ────────────────
+const sections     = document.querySelectorAll('section[id]');
+const navLinks     = document.querySelectorAll('.nav-link');
+const navPanel     = document.getElementById('navLinks');
+const navIndicator = document.getElementById('navIndicator');
+
+function moveNavIndicator(targetLink) {
+    if (!navIndicator || !navPanel || !targetLink) return;
+    if (window.innerWidth <= 920) {
+        navIndicator.classList.remove('ready');
+        return;
+    }
+
+    const panelRect = navPanel.getBoundingClientRect();
+    const linkRect  = targetLink.getBoundingClientRect();
+    if (linkRect.width === 0) return;
+
+    const offsetX = linkRect.left - panelRect.left - navPanel.clientLeft;
+    navIndicator.style.width     = `${linkRect.width}px`;
+    navIndicator.style.transform = `translateX(${offsetX}px)`;
+    navIndicator.classList.add('ready');
+}
+
+function getActiveNavLink() {
+    return navPanel?.querySelector('.nav-link.active') || navLinks[0];
+}
+
+let isProgrammaticScroll = false;
+let scrollLockTimer = null;
+
+function lockScrollSpy() {
+    isProgrammaticScroll = true;
+    clearTimeout(scrollLockTimer);
+    scrollLockTimer = setTimeout(() => {
+        isProgrammaticScroll = false;
+    }, 900);
+}
+
+window.addEventListener('scrollend', () => {
+    if (isProgrammaticScroll) {
+        clearTimeout(scrollLockTimer);
+        isProgrammaticScroll = false;
+    }
+}, { passive: true });
+
+function setActiveNav(sectionId) {
+    let activeLink = null;
+    navLinks.forEach(link => {
+        const active = link.dataset.section === sectionId;
+        link.classList.toggle('active', active);
+        if (active) {
+            link.setAttribute('aria-current', 'page');
+            activeLink = link;
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+
+    if (activeLink) moveNavIndicator(activeLink);
+}
 
 function highlightNav() {
-    const offset = (header?.offsetHeight ?? 72) + 24;
-    let current  = '';
+    if (isProgrammaticScroll) return;
+
+    const offset = (header?.offsetHeight ?? 92) + 32;
+    let current  = sections[0]?.id || 'hero';
 
     sections.forEach(sec => {
         if (window.scrollY >= sec.offsetTop - offset) {
@@ -41,10 +100,13 @@ function highlightNav() {
         }
     });
 
-    navLinks.forEach(link => {
-        const active = link.dataset.section === current;
-        link.classList.toggle('active', active);
-    });
+    // Ensure last section activates when scrolled to the bottom
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        const lastSec = sections[sections.length - 1];
+        if (lastSec) current = lastSec.id;
+    }
+
+    setActiveNav(current);
 }
 
 // ── Throttled scroll handler ─────────────────────────────────
@@ -62,14 +124,30 @@ window.addEventListener('scroll', () => {
     }
 }, { passive: true });
 
+window.addEventListener('resize', () => {
+    moveNavIndicator(getActiveNavLink());
+}, { passive: true });
+
+document.fonts?.ready?.then(() => {
+    moveNavIndicator(getActiveNavLink());
+});
+
 // Initial call
 updateProgress();
 updateHeader();
 highlightNav();
 
 // ── Mobile menu ──────────────────────────────────────────────
-const menuBtn  = document.getElementById('mobileMenuBtn');
-const navPanel = document.getElementById('navLinks');
+const menuBtn = document.getElementById('mobileMenuBtn');
+
+function closeMobileMenu({ restoreFocus = false } = {}) {
+    if (!navPanel?.classList.contains('open')) return;
+    navPanel.classList.remove('open');
+    menuBtn?.classList.remove('open');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (restoreFocus) menuBtn?.focus();
+}
 
 menuBtn?.addEventListener('click', () => {
     const isOpen = navPanel.classList.toggle('open');
@@ -79,13 +157,8 @@ menuBtn?.addEventListener('click', () => {
 });
 
 // Close on link click
-navPanel?.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navPanel.classList.remove('open');
-        menuBtn?.classList.remove('open');
-        menuBtn?.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-    });
+navPanel?.querySelectorAll('.nav-link, .nav-resume-btn').forEach(link => {
+    link.addEventListener('click', () => closeMobileMenu());
 });
 
 // Close on outside tap
@@ -93,10 +166,14 @@ document.addEventListener('click', e => {
     if (navPanel?.classList.contains('open') &&
         !navPanel.contains(e.target) &&
         !menuBtn?.contains(e.target)) {
-        navPanel.classList.remove('open');
-        menuBtn?.classList.remove('open');
-        menuBtn?.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        closeMobileMenu();
+    }
+});
+
+// Close on Escape key
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navPanel?.classList.contains('open')) {
+        closeMobileMenu({ restoreFocus: true });
     }
 });
 
@@ -117,12 +194,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const href = this.getAttribute('href');
         if (href === '#') {
             e.preventDefault();
+            lockScrollSpy();
+            setActiveNav('hero');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
         }
         const target = document.querySelector(href);
         if (target) {
             e.preventDefault();
+            lockScrollSpy();
+            setActiveNav(target.id);
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     });
